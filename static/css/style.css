@@ -484,12 +484,25 @@ body {
     position: relative;
     min-height: 760px;
     overflow: hidden;
-    background: url("../img/about section.avif") center/cover;
+    background: url("../img/about section.png") center/100% 100% no-repeat;
     color: white;
+    animation: aboutPhotoBreath 18s ease-in-out infinite alternate;
 }
 
 .overview-showcase-overlay {
     display: none;
+}
+
+.overview-showcase::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: "";
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.12) 46%, transparent 62%);
+    opacity: 0.75;
+    transform: translateX(-120%);
+    animation: aboutLightSweep 9s ease-in-out 1.4s infinite;
+    pointer-events: none;
 }
 
 .overview-showcase-content {
@@ -1109,6 +1122,52 @@ body {
     transform: translateY(0) scale(1);
 }
 
+.overview-statement.reveal {
+    transform: translateX(-34px);
+}
+
+.overview-statement.reveal.is-visible {
+    transform: translateX(0);
+}
+
+.overview-pillars .reveal {
+    transform: translateY(30px) scale(0.96);
+}
+
+.overview-pillars .reveal.is-visible {
+    transform: translateY(0) scale(1);
+}
+
+.overview-values.reveal {
+    transform: translateY(24px);
+}
+
+.overview-values.reveal.is-visible {
+    transform: translateY(0);
+}
+
+@keyframes aboutPhotoBreath {
+    from {
+        background-size: 100% 100%;
+    }
+
+    to {
+        background-size: 103% 103%;
+    }
+}
+
+@keyframes aboutLightSweep {
+    0%,
+    45% {
+        transform: translateX(-120%);
+    }
+
+    72%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+
 @media (max-width: 768px) {
     .site-header {
         top: 0.5rem;
@@ -1163,40 +1222,48 @@ body {
     }
 
     .overview-showcase {
-        background-position: 62% center;
+        background-position: 40% center;
+        background-size: auto 100%;
+        animation: none;
     }
 
     .overview-showcase-content {
-        padding-top: 4rem;
-        padding-bottom: 2.5rem;
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
     }
 
     .overview-statement {
         max-width: 100%;
-        padding-left: 1.5rem;
+        padding-left: 1rem;
     }
 
     .overview-statement p {
-        font-size: 1.45rem;
-        line-height: 1.75;
-        letter-spacing: 0.06em;
+        font-size: 1.08rem;
+        line-height: 1.45;
+        letter-spacing: 0.02em;
         text-align: left;
     }
 
     .overview-pillars {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 1.1rem;
+        margin-top: 2rem;
+    }
+
+    .overview-pillars h2 {
+        font-size: 0.82rem;
+        letter-spacing: 0.16em;
     }
 
     .overview-pillars p {
-        margin-top: 1rem;
-        font-size: 1rem;
-        line-height: 1.7;
+        margin-top: 0.45rem;
+        font-size: 0.86rem;
+        line-height: 1.45;
     }
 
     .overview-values {
-        font-size: 1rem;
-        line-height: 1.8;
+        font-size: 0.84rem;
+        line-height: 1.45;
     }
 
     .overview-media,
@@ -1298,6 +1365,8 @@ body {
     .hero-title::after,
     .nav-shell,
     .hero-section,
+    .overview-showcase,
+    .overview-showcase::after,
     .hero-animated > *,
     .reveal {
         animation: none;
